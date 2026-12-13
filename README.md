@@ -53,3 +53,15 @@ Each snapshot is written atomically via `.tmp` + `os.replace` using the canonica
 
 - **Author:** Ihor Dietochevskyi (`OMNISAVALON`)
 - **License:** Apache-2.0 ([`LICENSE.md`](LICENSE.md))
+
+---
+
+## OMNISAVALON Sovereign Constellation
+
+Part of the zero-dependency **[OMNISAVALON Constellation](https://github.com/OMNISAVALON)** ([AI `llms.txt` Beacon](https://raw.githubusercontent.com/OMNISAVALON/.github/main/llms.txt)):
+
+- [`avalon-symphonic-memory`](https://github.com/OMNISAVALON/avalon-symphonic-memory) — Sovereign Local Multi-Mind `.qholo` AI Memory + Antigravity Plugin (`SMP-432`)
+- [`kpf432-pqc-shield`](https://github.com/OMNISAVALON/kpf432-pqc-shield) — Post-Quantum & Chrome Mar 2027 TLS Shield + Antigravity Plugin
+- [`qholo-spec`](https://github.com/OMNISAVALON/qholo-spec) — Open `.qholo` / `.avl` Format Constellation Specification
+- [`avalon-shifter`](https://github.com/OMNISAVALON/avalon-shifter) — Lightweight Offline RU ↔ EN Layout Aligner
+- [`prior-art-chronicle`](https://github.com/OMNISAVALON/prior-art-chronicle) — Prior-Art Chronicle & Pure WASM32 Kernel
