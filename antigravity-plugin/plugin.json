@@ -1,0 +1,18 @@
+{
+  "name": "avalon-symphonic-memory",
+  "displayName": "Avalon Symphonic Memory (SMP-432)",
+  "version": "1.0.0",
+  "description": "Sovereign local multi-mind .qholo memory for AI agents: 4 attention shelves, trust tiers, hypothesis branches, context handoff capsules, secret scrubbing, and an evolutionary rationale ledger.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Ihor Dietochevskyi (OMNISAVALON)",
+    "url": "https://github.com/OMNISAVALON"
+  },
+  "homepage": "https://github.com/OMNISAVALON/avalon-symphonic-memory",
+  "repository": "https://github.com/OMNISAVALON/avalon-symphonic-memory",
+  "suggestedPrompts": [
+    "Open the Avalon Symphonic Memory board and review what is currently on the FOCUS shelf",
+    "Record our verified architecture decision on the FOCUS shelf and create an isolated experiment branch",
+    "Generate a compact Handoff Capsule from our current memory shelves so another agent can continue cleanly"
+  ]
+}
