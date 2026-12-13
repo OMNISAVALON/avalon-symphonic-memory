@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "smp432": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${PLUGIN_ROOT}/server/smp432_mcp_app.py",
+        "--data-dir",
+        "${PLUGIN_DATA}"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
