@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Avalon Symphonic Memory (SMP-432)</title>
+  <style>
+    :root {
+      --bg-light: #f8f6f0;
+      --bg-dark: #111214;
+      --surface-light: #ffffff;
+      --surface-dark: #181a1f;
+      --surface-alt-light: #efeae0;
+      --surface-alt-dark: #21242c;
+      --text-light: #16181d;
+      --text-dark: #ece8de;
+      --muted-light: #5c606b;
+      --muted-dark: #9ca3b2;
+      --border-light: #dcd5c5;
+      --border-dark: #2d313d;
+      --accent-light: #8f6b18;
+      --accent-dark: #d4af37;
+
+      --bg: var(--color-background-primary, var(--bg-light));
+      --surface: var(--color-background-secondary, var(--surface-light));
+      --surface-alt: var(--color-background-tertiary, var(--surface-alt-light));
+      --fg: var(--color-text-primary, var(--text-light));
+      --muted: var(--color-text-secondary, var(--muted-light));
+      --border: var(--color-border-primary, var(--border-light));
+      --accent: var(--accent-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--color-background-primary, var(--bg-dark));
+        --surface: var(--color-background-secondary, var(--surface-dark));
+        --surface-alt: var(--color-background-tertiary, var(--surface-alt-dark));
+        --fg: var(--color-text-primary, var(--text-dark));
+        --muted: var(--color-text-secondary, var(--muted-dark));
+        --border: var(--color-border-primary, var(--border-dark));
+        --accent: var(--accent-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: var(--color-background-primary, light-dark(var(--bg-light), var(--bg-dark)));
+        --surface: var(--color-background-secondary, light-dark(var(--surface-light), var(--surface-dark)));
+        --surface-alt: var(--color-background-tertiary, light-dark(var(--surface-alt-light), var(--surface-alt-dark)));
+        --fg: var(--color-text-primary, light-dark(var(--text-light), var(--text-dark)));
+        --muted: var(--color-text-secondary, light-dark(var(--muted-light), var(--muted-dark)));
+        --border: var(--color-border-primary, light-dark(var(--border-light), var(--border-dark)));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans, "Segoe UI", system-ui, -apple-system, sans-serif);
+      font-size: 13px;
+      line-height: 1.48;
+    }
+
+    .shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .topbar {
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13.5px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .badge.gold { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding-inline: 8px;
+      scrollbar-width: none;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+
+    [role="tab"] {
+      flex: none;
+      position: relative;
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 11px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    [role="tab"][aria-selected="true"] { color: var(--fg); }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    .panels-grid { display: block; flex: 1; }
+    [role="tabpanel"] { min-width: 0; }
+    [role="tabpanel"][hidden] { display: none !important; }
+
+    .panel-inner {
+      padding: 12px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font: inherit;
+    }
+    select { width: auto; }
+    textarea { min-height: 70px; resize: vertical; }
+
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--fg);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button.btn.primary { background: var(--accent); color: #111214; border-color: transparent; }
+    button.btn:disabled { opacity: 0.55; cursor: wait; }
+
+    .card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .shelves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .mem-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-right: 5px;
+    }
+    .ok { color: #2e9f63; font-weight: 700; }
+    .err { color: #d9534f; font-weight: 700; }
+    .status-line { font-size: 12px; color: var(--muted); }
+    pre.capsule-box {
+      margin: 0;
+      padding: 10px;
+      border-radius: 6px;
+      background: #14161c;
+      color: #ebe6d9;
+      border: 1px solid #2d313d;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span>Symphonic Memory (SMP-432)</span>
+        <span class="badge gold" id="qholo-badge">.qholo</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="lang-btn" id="btn-lang">RU | EN</button>
+        <span class="badge" id="bridge-badge">Инициализация...</span>
+      </div>
+    </header>
+
+    <div class="tablist" role="tablist" aria-label="Symphonic Memory Panels">
+      <button type="button" role="tab" id="tab-shelves" aria-selected="true" data-i18n="tab_shelves">Полки внимания</button>
+      <button type="button" role="tab" id="tab-recall" aria-selected="false" tabindex="-1" data-i18n="tab_recall">Радар возврата</button>
+      <button type="button" role="tab" id="tab-branches" aria-selected="false" tabindex="-1" data-i18n="tab_branches">Ветки &amp; Эстафета</button>
+      <button type="button" role="tab" id="tab-evol" aria-selected="false" tabindex="-1" data-i18n="tab_evol">Журнал эволюции</button>
+    </div>
+
+    <main class="panels-grid">
+      <section role="tabpanel" id="panel-shelves" aria-labelledby="tab-shelves">
+        <div class="panel-inner">
+          <div class="row">
+            <select id="view-branch"></select>
+            <label style="font-size:12px;display:flex;align-items:center;gap:4px;">
+              <input type="checkbox" id="chk-archive">
+              <span data-i18n="lbl_archive">Показать ARCHIVE</span>
+            </label>
+            <button type="button" class="btn" id="btn-refresh" data-i18n="btn_refresh">Обновить</button>
+          </div>
+          <details class="card">
+            <summary style="cursor:pointer;font-weight:700;" data-i18n="add_card_summary">+ Добавить карточку в память (.qholo)</summary>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+              <input type="text" id="rec-title" data-i18n-ph="ph_title" placeholder="Краткий заголовок решения или факта">
+              <textarea id="rec-content" data-i18n-ph="ph_content" placeholder="Суть (секреты и ключи вырезаются автоматически)..."></textarea>
+              <div class="row">
+                <select id="rec-shelf">
+                  <option value="FOCUS" selected>FOCUS</option>
+                  <option value="PERIPHERY">PERIPHERY</option>
+                  <option value="HORIZON">HORIZON</option>
+                  <option value="ARCHIVE">ARCHIVE</option>
+                </select>
+                <select id="rec-tier">
+                  <option value="CREATOR_DECREE">CREATOR_DECREE (1.50)</option>
+                  <option value="VERIFIED" selected>VERIFIED (1.25)</option>
+                  <option value="REJECTED_DEAD_END">REJECTED_DEAD_END (1.20)</option>
+                  <option value="HYPOTHESIS">HYPOTHESIS (0.85)</option>
+                </select>
+                <input type="text" id="rec-tags" style="flex:1;min-width:120px;" data-i18n-ph="ph_tags" placeholder="теги через запятую">
+                <button type="button" class="btn primary" id="btn-record" data-i18n="btn_save">Сохранить</button>
+              </div>
+            </div>
+          </details>
+          <div class="status-line" id="shelves-status">Кристалл готов.</div>
+          <div id="shelves-container" class="shelves-grid"></div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-recall" aria-labelledby="tab-recall" hidden>
+        <div class="panel-inner">
+          <div class="row">
+            <input type="text" id="recall-query" style="flex:1;min-width:180px;" data-i18n-ph="ph_query" placeholder="Поисковый запрос по памяти...">
+            <button type="button" class="btn primary" id="btn-recall" data-i18n="btn_search">Найти</button>
+          </div>
+          <div class="status-line" id="recall-status" data-i18n="recall_idle">Гибридный поиск по смыслу, тегам, файлам и весу истинности.</div>
+          <div id="recall-results"></div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-branches" aria-labelledby="tab-branches" hidden>
+        <div class="panel-inner">
+          <div class="card">
+            <div style="font-weight:700;margin-bottom:6px;" data-i18n="hdr_branches">Ветки гипотез</div>
+            <div class="row">
+              <input type="text" id="branch-name" style="flex:1;min-width:150px;" data-i18n-ph="ph_branch" placeholder="Имя новой ветки (например exp-cache)">
+              <button type="button" class="btn primary" id="btn-create-branch" data-i18n="btn_create_branch">Создать ветку</button>
+              <button type="button" class="btn" id="btn-merge-branch" data-i18n="btn_merge_branch">Слить в main</button>
+            </div>
+            <div class="status-line" id="branch-status" style="margin-top:6px;"></div>
+          </div>
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+              <strong data-i18n="hdr_handoff">Эстафетная Капсула (перенос в другой чат / модель)</strong>
+              <div class="row">
+                <button type="button" class="btn primary" id="btn-handoff" data-i18n="btn_handoff">Собрать капсулу</button>
+                <button type="button" class="btn" id="btn-copy-capsule" hidden data-i18n="btn_copy">Копировать</button>
+              </div>
+            </div>
+            <pre class="capsule-box" id="capsule-out" hidden></pre>
+          </div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-evol" aria-labelledby="tab-evol" hidden>
+        <div class="panel-inner">
+          <div class="row" style="justify-content:space-between;">
+            <span class="status-line" id="evol-status">Записи принятых и отклонённых улучшений.</span>
+            <button type="button" class="btn" id="btn-refresh-evol" data-i18n="btn_refresh">Обновить</button>
+          </div>
+          <div id="evol-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!--__SMP432_MCP_EXT_APPS_SDK_INJECT__-->
+  <script type="module">
+    const I18N = {
+      ru: {
+        tab_shelves: 'Полки внимания',
+        tab_recall: 'Радар возврата',
+        tab_branches: 'Ветки & Эстафета',
+        tab_evol: 'Журнал эволюции',
+        lbl_archive: 'Показать ARCHIVE',
+        btn_refresh: 'Обновить',
+        add_card_summary: '+ Добавить карточку в память (.qholo)',
+        ph_title: 'Краткий заголовок решения или факта',
+        ph_content: 'Суть (секреты и ключи вырезаются автоматически)...',
+        ph_tags: 'теги через запятую',
+        btn_save: 'Сохранить',
+        ph_query: 'Поисковый запрос по памяти...',
+        btn_search: 'Найти',
+        recall_idle: 'Гибридный поиск по смыслу, тегам, файлам и весу истинности.',
+        hdr_branches: 'Ветки гипотез',
+        ph_branch: 'Имя новой ветки (например exp-cache)',
+        btn_create_branch: 'Создать ветку',
+        btn_merge_branch: 'Слить в main',
+        hdr_handoff: 'Эстафетная Капсула (перенос в другой чат / модель)',
+        btn_handoff: 'Собрать капсулу',
+        btn_copy: 'Копировать',
+        bridge_ready: 'MCP Панель активна',
+      },
+      en: {
+        tab_shelves: 'Attention Shelves',
+        tab_recall: 'Hybrid Recall',
+        tab_branches: 'Branches & Handoff',
+        tab_evol: 'Evolution Ledger',
+        lbl_archive: 'Show ARCHIVE',
+        btn_refresh: 'Refresh',
+        add_card_summary: '+ Record card to .qholo memory',
+        ph_title: 'Concise decision or fact title',
+        ph_content: 'Details (secrets and API keys are automatically scrubbed)...',
+        ph_tags: 'comma-separated tags',
+        btn_save: 'Save Card',
+        ph_query: 'Search query across local memory...',
+        btn_search: 'Recall',
+        recall_idle: 'Hybrid search with stemming, file anchors, trust weights & archive resurrection.',
+        hdr_branches: 'Hypothesis Branches',
+        ph_branch: 'New branch name (e.g. exp-cache)',
+        btn_create_branch: 'Create Branch',
+        btn_merge_branch: 'Merge to main',
+        hdr_handoff: 'Handoff Capsule (carry context to another chat / model)',
+        btn_handoff: 'Build Capsule',
+        btn_copy: 'Copy',
+        bridge_ready: 'MCP App Bridge Active',
+      },
+    };
+
+    let lang = 'ru';
+    let mcpApp = null;
+    const bridgeBadge = document.getElementById('bridge-badge');
+    const inIframe = Boolean(window.parent && window.parent !== window);
+
+    function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+      document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+      if (mcpApp) bridgeBadge.textContent = t('bridge_ready');
+    }
+
+    document.getElementById('btn-lang').addEventListener('click', () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); });
+
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = [
+      document.getElementById('panel-shelves'),
+      document.getElementById('panel-recall'),
+      document.getElementById('panel-branches'),
+      document.getElementById('panel-evol'),
+    ];
+    function selectTab(targetTab, moveFocus = false) {
+      tabs.forEach((tab, idx) => {
+        const active = tab === targetTab;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+        panels[idx].hidden = !active;
+      });
+      if (moveFocus) targetTab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        let n = -1;
+        if (e.key === 'ArrowRight') n = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') n = (idx - 1 + tabs.length) % tabs.length;
+        if (n >= 0) { e.preventDefault(); selectTab(tabs[n], true); }
+      });
+    });
+
+    async function callMemory(args) {
+      if (!mcpApp) throw new Error('MCP-мост не подключён в панели.');
+      const res = await mcpApp.callServerTool({ name: 'smp432_memory', arguments: args });
+      if (res && res.structuredContent) return res.structuredContent;
+      return JSON.parse(res?.content?.[0]?.text || '{}');
+    }
+
+    function renderBranches(branches) {
+      const sel = document.getElementById('view-branch');
+      const cur = sel.value || 'main';
+      sel.innerHTML = '';
+      (branches || ['main']).forEach((b) => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        if (b === cur) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderView(view) {
+      const box = document.getElementById('shelves-container');
+      box.innerHTML = '';
+      const shelves = view?.shelves || {};
+      ['FOCUS', 'PERIPHERY', 'HORIZON', 'ARCHIVE'].forEach((sh) => {
+        const list = shelves[sh] || [];
+        if (sh === 'ARCHIVE' && !view?.include_archive && !list.length) return;
+        const col = document.createElement('div');
+        col.className = 'card';
+        col.innerHTML = `<div style="font-weight:700;">${sh} (${list.length})</div>`;
+        if (!list.length) {
+          const emp = document.createElement('div');
+          emp.className = 'status-line';
+          emp.style.marginTop = '6px';
+          emp.textContent = '—';
+          col.appendChild(emp);
+        } else {
+          list.forEach((c) => {
+            const item = document.createElement('div');
+            item.className = 'mem-card';
+            const hdr = document.createElement('div');
+            const tg = document.createElement('span');
+            tg.className = 'tag';
+            tg.textContent = c.trust_tier;
+            const ttl = document.createElement('strong');
+            ttl.textContent = c.title;
+            hdr.append(tg, ttl);
+            const body = document.createElement('div');
+            body.style.marginTop = '4px';
+            body.textContent = c.content;
+            item.append(hdr, body);
+            col.appendChild(item);
+          });
+        }
+        box.appendChild(col);
+      });
+    }
+
+    function renderEvolution(lg) {
+      const box = document.getElementById('evol-list');
+      const entries = lg?.entries || [];
+      document.getElementById('evol-status').textContent = `Записей эволюции: ${entries.length}`;
+      box.innerHTML = '';
+      entries.slice().reverse().forEach((e) => {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.style.marginBottom = '8px';
+        c.innerHTML = `<div><span class="tag">${e.decision}</span><strong>${e.title}</strong></div><div class="status-line" style="margin-top:4px;">${e.rationale || e.observed_outcome || ''}</div>`;
+        box.appendChild(c);
+      });
+    }
+
+    async function refreshAll() {
+      const br = document.getElementById('view-branch').value || 'main';
+      const inc = document.getElementById('chk-archive').checked;
+      const [st, vw, lg] = await Promise.all([
+        callMemory({ action: 'status' }),
+        callMemory({ action: 'view', branch_id: br, include_archive: inc }),
+        callMemory({ action: 'evolution_ledger' }),
+      ]);
+      applyStateBundle({ status: st, view: vw, evolution_ledger: lg });
+    }
+
+    function applyStateBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.status) {
+        document.getElementById('qholo-badge').textContent = `${bundle.status.total_cards || 0} cards • .qholo`;
+        document.getElementById('shelves-status').textContent =
+          `Карточек: ${bundle.status.total_cards || 0} • размер: ${bundle.status.size_bytes || 0} B • ветки: ${(bundle.status.branches || ['main']).join(', ')}`;
+        renderBranches(bundle.status.branches);
+      }
+      if (bundle.view) renderView(bundle.view);
+      if (bundle.evolution_ledger) renderEvolution(bundle.evolution_ledger);
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', refreshAll);
+    document.getElementById('btn-refresh-evol').addEventListener('click', refreshAll);
+    document.getElementById('chk-archive').addEventListener('change', refreshAll);
+    document.getElementById('view-branch').addEventListener('change', refreshAll);
+
+    document.getElementById('btn-record').addEventListener('click', async () => {
+      const title = document.getElementById('rec-title').value.trim();
+      const content = document.getElementById('rec-content').value.trim();
+      if (!title && !content) return;
+      const tags = document.getElementById('rec-tags').value.split(',').map((s) => s.trim()).filter(Boolean);
+      await callMemory({
+        action: 'record',
+        title: title || 'Note',
+        content,
+        shelf: document.getElementById('rec-shelf').value,
+        trust_tier: document.getElementById('rec-tier').value,
+        branch_id: document.getElementById('view-branch').value || 'main',
+        tags,
+      });
+      document.getElementById('rec-title').value = '';
+      document.getElementById('rec-content').value = '';
+      document.getElementById('rec-tags').value = '';
+      await refreshAll();
+    });
+
+    async function doRecall() {
+      const q = document.getElementById('recall-query').value.trim();
+      if (!q) return;
+      const br = document.getElementById('view-branch').value || 'main';
+      const res = await callMemory({ action: 'recall', query: q, branch_id: br, top_k: 8 });
+      document.getElementById('recall-status').textContent = `Найдено: ${res.hits_count || 0}`;
+      const box = document.getElementById('recall-results');
+      box.innerHTML = '';
+      (res.hits || []).forEach((h) => {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.style.marginBottom = '8px';
+        c.innerHTML = `<div><span class="tag">${h.shelf}</span><span class="tag">${h.trust_tier}</span><strong>${h.title}</strong> (${h.recall_score})</div><div style="margin-top:4px;">${h.content}</div>`;
+        box.appendChild(c);
+      });
+    }
+    document.getElementById('btn-recall').addEventListener('click', doRecall);
+    document.getElementById('recall-query').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doRecall(); } });
+
+    document.getElementById('btn-create-branch').addEventListener('click', async () => {
+      const br = document.getElementById('branch-name').value.trim();
+      if (!br) return;
+      await callMemory({ action: 'create_branch', branch_id: br });
+      document.getElementById('branch-status').textContent = `Ветка "${br}" готова.`;
+      await refreshAll();
+    });
+
+    document.getElementById('btn-merge-branch').addEventListener('click', async () => {
+      const br = document.getElementById('branch-name').value.trim() || document.getElementById('view-branch').value;
+      if (!br || br === 'main') return;
+      const m = await callMemory({ action: 'merge_branch', branch_id: br });
+      document.getElementById('branch-status').textContent = `Слито в main: ${m.merged_count || 0} карточек.`;
+      await refreshAll();
+    });
+
+    let lastCapsule = '';
+    document.getElementById('btn-handoff').addEventListener('click', async () => {
+      const br = document.getElementById('view-branch').value || 'main';
+      const res = await callMemory({ action: 'handoff', branch_id: br });
+      lastCapsule = res.capsule_text || '';
+      const pre = document.getElementById('capsule-out');
+      pre.textContent = lastCapsule;
+      pre.hidden = !lastCapsule;
+      document.getElementById('btn-copy-capsule').hidden = !lastCapsule;
+    });
+    document.getElementById('btn-copy-capsule').addEventListener('click', async () => {
+      if (!lastCapsule) return;
+      try {
+        await navigator.clipboard.writeText(lastCapsule);
+        document.getElementById('btn-copy-capsule').textContent = 'OK!';
+        setTimeout(() => { document.getElementById('btn-copy-capsule').textContent = t('btn_copy'); }, 1200);
+      } catch (_) {}
+    });
+
+    async function bootstrap() {
+      applyLang();
+      const sdk = window.__SMP432_MCP_SDK__;
+      if (!inIframe) { bridgeBadge.textContent = 'Standalone preview'; return; }
+      if (!sdk || !sdk.App) { bridgeBadge.textContent = 'MCP SDK missing'; return; }
+      try {
+        const app = new sdk.App({ name: 'AvalonSymphonicMemory', version: '1.0.0' }, {});
+        app.ontoolresult = (result) => {
+          if (result && result.structuredContent) applyStateBundle(result.structuredContent);
+        };
+        app.onhostcontextchanged = (ctx) => {
+          if (ctx?.theme && sdk.applyDocumentTheme) sdk.applyDocumentTheme(ctx.theme);
+          if (ctx?.styles?.variables && sdk.applyHostStyleVariables) sdk.applyHostStyleVariables(ctx.styles.variables);
+        };
+        await app.connect();
+        mcpApp = app;
+        const ctx = app.getHostContext();
+        if (ctx?.theme && sdk.applyDocumentTheme) sdk.applyDocumentTheme(ctx.theme);
+        if (ctx?.styles?.variables && sdk.applyHostStyleVariables) sdk.applyHostStyleVariables(ctx.styles.variables);
+        bridgeBadge.textContent = t('bridge_ready');
+        await refreshAll();
+      } catch (err) {
+        mcpApp = null;
+        bridgeBadge.textContent = 'MCP Error: ' + (err?.message || String(err));
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
