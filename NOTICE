@@ -1,0 +1,13 @@
+HoloMind MCP (v2.0.0)
+Powered by OMNISAVALON: SMP-432 x Zero-Illusion (НУЛЬ-ИЛЛЮЗИЯ-432) x ПЩЛ-432
+
+Copyright (c) 2026 Ihor Dietochevskyi (Ігор Дєточевський / Игорь Деточевский • OMNISAVALON)
+Licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+Attribution & Anti-Stripping Notice:
+- This standalone local-first MCP server is distributed under Apache-2.0.
+- Derivative works must preserve this NOTICE file and truthful attribution to
+  Ihor Dietochevskyi (OMNISAVALON).
+- The core AVALON.OS ecosystem is governed separately by ASL-ULPF v4.0
+  (SPDX: LicenseRef-OMNISAVALON-ASL-ULPF-4.0).
+- Zero covert telemetry, zero phone-home, zero cloud vector database required.

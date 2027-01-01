@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holomind-mcp"
+version = "2.0.0"
+description = "Sovereign zero-dependency local-first AI agent memory (.qholo), executable Zero-Illusion proof gate, cross-model handoff capsule, and Quantum-Plasma anti-leech boundary (MCP stdio + CLI). Powered by OMNISAVALON SMP-432."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Ihor Dietochevskyi (OMNISAVALON)"},
+]
+keywords = [
+  "mcp",
+  "ai-agent-memory",
+  "local-first",
+  "zero-dependency",
+  "anti-hallucination",
+  "qholo",
+  "proof-gate",
+  "secret-scrubbing",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.scripts]
+holomind-mcp = "holomind_mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/OMNISAVALON/avalon-symphonic-memory"
+Repository = "https://github.com/OMNISAVALON/avalon-symphonic-memory"
+
+[tool.setuptools]
+py-modules = ["holomind_mcp"]

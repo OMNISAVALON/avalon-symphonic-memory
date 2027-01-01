@@ -1,0 +1,240 @@
+{
+  "schema": "HOLOMIND_MCP_CLIENTS_V2",
+  "version": "2.0.0",
+  "harnesses_count": 13,
+  "harnesses": {
+    "antigravity": {
+      "name": "Google Antigravity",
+      "config_path": "~/.gemini/config/mcp_config.json",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ]
+          }
+        }
+      }
+    },
+    "claude-code": {
+      "name": "Claude Code",
+      "config_path": ".mcp.json (or ~/.claude.json)",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ]
+          }
+        }
+      },
+      "cli_command": "claude mcp add holomind -- python -B holomind_mcp.py --mcp --data-dir holomind_data"
+    },
+    "claude-desktop": {
+      "name": "Claude Desktop",
+      "config_path": "~/Library/Application Support/Claude/claude_desktop_config.json (%APPDATA%/Claude/claude_desktop_config.json)",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ]
+          }
+        }
+      }
+    },
+    "cursor": {
+      "name": "Cursor",
+      "config_path": ".cursor/mcp.json (or ~/.cursor/mcp.json)",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ]
+          }
+        }
+      }
+    },
+    "codex": {
+      "name": "OpenAI Codex CLI",
+      "config_path": "~/.codex/config.toml",
+      "format": "toml",
+      "config": "[mcp_servers.holomind]\ncommand = \"python\"\nargs = [\"-B\", \"holomind_mcp.py\", \"--mcp\", \"--data-dir\", \"holomind_data\"]\n",
+      "cli_command": "codex mcp add holomind -- python -B holomind_mcp.py --mcp --data-dir holomind_data"
+    },
+    "windsurf": {
+      "name": "Windsurf (Cascade)",
+      "config_path": "~/.codeium/windsurf/mcp_config.json",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ]
+          }
+        }
+      }
+    },
+    "vscode-copilot": {
+      "name": "VS Code / GitHub Copilot",
+      "config_path": ".vscode/mcp.json",
+      "format": "json",
+      "config": {
+        "servers": {
+          "holomind": {
+            "type": "stdio",
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ]
+          }
+        }
+      }
+    },
+    "cline": {
+      "name": "Cline",
+      "config_path": "cline_mcp_settings.json",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ],
+            "disabled": false,
+            "autoApprove": []
+          }
+        }
+      }
+    },
+    "roo-code": {
+      "name": "Roo Code",
+      "config_path": ".roo/mcp.json",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ],
+            "disabled": false,
+            "alwaysAllow": []
+          }
+        }
+      }
+    },
+    "zed": {
+      "name": "Zed Editor",
+      "config_path": "~/.config/zed/settings.json",
+      "format": "json",
+      "config": {
+        "context_servers": {
+          "holomind": {
+            "command": {
+              "path": "python",
+              "args": [
+                "-B",
+                "holomind_mcp.py",
+                "--mcp",
+                "--data-dir",
+                "holomind_data"
+              ],
+              "env": {}
+            }
+          }
+        }
+      }
+    },
+    "gemini-cli": {
+      "name": "Gemini CLI",
+      "config_path": "~/.gemini/settings.json",
+      "format": "json",
+      "config": {
+        "mcpServers": {
+          "holomind": {
+            "command": "python",
+            "args": [
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ]
+          }
+        }
+      }
+    },
+    "continue": {
+      "name": "Continue.dev",
+      "config_path": "~/.continue/config.yaml",
+      "format": "yaml",
+      "config": "mcpServers:\n  - name: holomind\n    command: python\n    args:\n      - \"-B\"\n      - \"holomind_mcp.py\"\n      - \"--mcp\"\n      - \"--data-dir\"\n      - \"holomind_data\"\n"
+    },
+    "opencode": {
+      "name": "OpenCode",
+      "config_path": "opencode.json",
+      "format": "json",
+      "config": {
+        "mcp": {
+          "holomind": {
+            "type": "local",
+            "command": [
+              "python",
+              "-B",
+              "holomind_mcp.py",
+              "--mcp",
+              "--data-dir",
+              "holomind_data"
+            ],
+            "enabled": true
+          }
+        }
+      }
+    }
+  }
+}

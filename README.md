@@ -1,67 +1,71 @@
-# Avalon Symphonic Memory (`SMP-432`)
+# HoloMind MCP (`v2.0.0`)
 
-**Sovereign, Zero-Dependency Local Multi-Mind `.qholo` Memory & Antigravity Plugin**
+**Local-First AI Agent Memory + Executable Proof Gate + Quantum-Plasma Boundary**  
+*Powered by OMNISAVALON (`SMP-432` × `Zero-Illusion` × `ПЩЛ-432`) — 0 cloud DBs, 0 `pip` dependencies, 0 telemetry.*
 
-> Keep your AI agents aligned across conversations and models without cloud vector databases, tracking, or heavy dependencies. Pure Python `>= 3.10` standard library, Apache-2.0 licensed.
-
----
-
-## What It Solves
-
-Modern AI coding sessions lose context across chats, forget *why* a previous fix failed, and repeat dead ends. **Avalon Symphonic Memory (`SMP-432`)** gives every agent and human collaborator a shared, local-first memory crystal (`symphonic_memory.qholo`):
-
-1. **4 Attention Shelves:** `FOCUS`, `PERIPHERY`, `HORIZON`, `ARCHIVE`.
-2. **Epistemic Trust Tiers:** `CREATOR_DECREE` (1.50) > `VERIFIED` (1.25) > `REJECTED_DEAD_END` (1.20) > `HYPOTHESIS` (0.85).
-3. **Automatic Secret Scrubbing:** Private keys, API tokens, and Bearer credentials are redacted (`[REDACTED_BY_SMP432]`) prior to disk storage.
-4. **Isolated Hypothesis Branches:** Experiment in branches (`create_branch` → `diff_branch` → `merge_branch`) without polluting `main`.
-5. **Hybrid Recall Radar:** RU/EN stemming + file anchor matching + tag matching + trust weighting + archive auto-resurrection.
-6. **Handoff Capsules:** Export a compact, structured summary of `FOCUS`, `CREATOR_DECREE`, `REJECTED_DEAD_END`, and recent evolution decisions for seamless handoff to another chat or model.
-7. **Evolutionary Rationale Ledger & Metric Gate:** `evaluate_and_select_evolution` scores candidate changes against baseline metrics and invariant floors (`ACCEPT_RETAIN` vs `REJECT_ROLLBACK`).
-8. **Interactive Kintsugi MCP App (`RU | EN`):** Live Antigravity side-pane board with Attention Shelves, Hybrid Recall, Branches & Handoff, and Evolution Ledger.
+> AI coding agents forget context across chats, repeat dead ends, and claim "done" without proof. **HoloMind MCP** gives **13 major AI agent harnesses** (Antigravity, Claude Code, Claude Desktop, Cursor, OpenAI Codex CLI, Windsurf, VS Code / GitHub Copilot, Cline, Roo Code, Zed, Gemini CLI, Continue.dev, and OpenCode) one sovereign `.qholo` memory crystal sealed with `SHAKE256`—plus an executable lock that blocks unproven "done" claims and a boundary guard that rejects manipulation, attribution stripping, and prompt injection.
 
 ---
 
-## Antigravity Plugin (10-Second Local Install)
+## Why Engineers Adopt HoloMind MCP in 10 Seconds
 
-Copy [`antigravity-plugin/`](antigravity-plugin) into your local Antigravity plugins folder as `avalon-symphonic-memory`:
+| Capability | What It Solves |
+| :--- | :--- |
+| **`holomind_remember` / `holomind_recall`** | Persistent local `.qholo` memory across 4 attention shelves (`FOCUS`, `PERIPHERY`, `HORIZON`, `ARCHIVE`) and 4 trust tiers (`CREATOR_DECREE`, `VERIFIED`, `REJECTED_DEAD_END`, `HYPOTHESIS`). Automatically surfaces failed dead ends so agents stop looping. |
+| **`holomind_proof_gate`** | Executable **Zero-Illusion** lock: rejects `DONE` / `RESOLVED_WITH_PROOF` unless `proof_verified=true` (`ILLUSION_REJECTED_OPEN_LIMITATION`). |
+| **`holomind_handoff`** | Exports a compact, secret-scrubbed **Cross-Model Handoff Capsule** with `SHAKE256` seal and `.qfield` standing-wave thread (`opt_in_community_export=false` by default — zero phone-home). |
+| **`holomind_plasma_boundary`** | **Quantum-Plasma Anti-Leech Shield (`ПЩЛ-432`)**: blocks attribution stripping, SaaS enclosure attempts, pseudo-love manipulation, prompt-injection poisoning, covert telemetry, and asymmetric extraction. |
+| **Automatic Secret Scrubbing** | Redacts `sk-...`, `ghp_...`, `glpat-...`, `AIza...`, `Bearer` tokens, and PEM private keys before touching disk (`[REDACTED_BY_HOLOMIND]`). |
 
-- **Windows:** `%USERPROFILE%\.gemini\config\plugins\avalon-symphonic-memory\`
-- **macOS / Linux:** `~/.gemini/config/plugins/avalon-symphonic-memory/`
+---
 
-All crystal state is persisted locally in Antigravity's `${PLUGIN_DATA}` directory (`symphonic_memory.qholo`).
+## 10-Second Start
 
-## Standalone MCP Server
+```bash
+# Verify locally (zero external dependencies)
+python -B holomind_mcp.py --self-test
 
-You can also run the MCP server with any JSON-RPC 2.0 stdio MCP client:
-
-```json
-{
-  "mcpServers": {
-    "smp432": {
-      "command": "python",
-      "args": ["-B", "antigravity-plugin/server/smp432_mcp_app.py", "--data-dir", "./smp_data"]
-    }
-  }
-}
+# Start as a standalone MCP stdio server
+python -B holomind_mcp.py --mcp --data-dir ./holomind_data
+# Generate ready-to-paste config for any harness (or 'all')
+python -B holomind_mcp.py --print-config cursor
+python -B holomind_mcp.py --print-config codex
+python -B holomind_mcp.py --print-config vscode-copilot
+python -B holomind_mcp.py --print-config all
 ```
 
-## Storage Format (`.qholo`)
+### Supported AI Agent Harnesses (`13` Native Config Formats)
 
-Each snapshot is written atomically via `.tmp` + `os.replace` using the canonical header `AVALON_QHOLO_V8\0`, header byte length, `zlib`-compressed UTF-8 JSON payload, and a 64-hex-character `SHAKE256` integrity digest.
+All configs are pre-generated in [`examples/mcp_clients.json`](examples/mcp_clients.json) and can be emitted directly via `--print-config <slug>`:
 
-## Author & License
-
-- **Author:** Ihor Dietochevskyi (`OMNISAVALON`)
-- **License:** Apache-2.0 ([`LICENSE.md`](LICENSE.md))
+| Harness | `--print-config` Slug | Native Config File | Format / Root Key |
+| :--- | :--- | :--- | :--- |
+| **Google Antigravity** | `antigravity` | `~/.gemini/config/mcp_config.json` | JSON (`mcpServers`) |
+| **Claude Code** | `claude-code` | `.mcp.json` / `~/.claude.json` | JSON (`mcpServers`) + `claude mcp add` |
+| **Claude Desktop** | `claude-desktop` | `claude_desktop_config.json` | JSON (`mcpServers`) |
+| **Cursor** | `cursor` | `.cursor/mcp.json` | JSON (`mcpServers`) |
+| **OpenAI Codex CLI** | `codex` | `~/.codex/config.toml` | TOML (`[mcp_servers.holomind]`) + `codex mcp add` |
+| **Windsurf (Cascade)** | `windsurf` | `~/.codeium/windsurf/mcp_config.json` | JSON (`mcpServers`) |
+| **VS Code / GitHub Copilot** | `vscode-copilot` | `.vscode/mcp.json` | JSON (`servers`, `type: "stdio"`) |
+| **Cline** | `cline` | `cline_mcp_settings.json` | JSON (`mcpServers`, `disabled: false`) |
+| **Roo Code** | `roo-code` | `.roo/mcp.json` | JSON (`mcpServers`, `disabled: false`) |
+| **Zed Editor** | `zed` | `~/.config/zed/settings.json` | JSON (`context_servers`) |
+| **Gemini CLI** | `gemini-cli` | `~/.gemini/settings.json` | JSON (`mcpServers`) |
+| **Continue.dev** | `continue` | `~/.continue/config.yaml` | YAML (`mcpServers`) |
+| **OpenCode** | `opencode` | `opencode.json` | JSON (`mcp`, `type: "local"`) |
 
 ---
 
-## OMNISAVALON Sovereign Constellation
+## Storage & Privacy Guarantee
 
-Part of the zero-dependency **[OMNISAVALON Constellation](https://github.com/OMNISAVALON)** ([AI `llms.txt` Beacon](https://raw.githubusercontent.com/OMNISAVALON/.github/main/llms.txt)):
+- **Format:** Atomic `.qholo` binary crystal (`AVALON_QHOLO_V8\0` + `zlib` + 64-hex `SHAKE256` integrity digest).
+- **Privacy:** 100% local-first. Zero covert telemetry, zero tracking, zero mandatory cloud accounts.
+- **Anti-Leech Open-Core Ethics:** Free under **Apache-2.0** ([`LICENSE.md`](LICENSE.md) • [`NOTICE`](NOTICE)) for individuals, researchers, and builders who respect attribution. Enterprise support, multi-repo governance, and custom deployments are sustained through transparent mutual reciprocity (`ASL-ULPF v4.0` core).
 
-- [`avalon-symphonic-memory`](https://github.com/OMNISAVALON/avalon-symphonic-memory) — Sovereign Local Multi-Mind `.qholo` AI Memory + Antigravity Plugin (`SMP-432`)
-- [`kpf432-pqc-shield`](https://github.com/OMNISAVALON/kpf432-pqc-shield) — Post-Quantum & Chrome Mar 2027 TLS Shield + Antigravity Plugin
-- [`qholo-spec`](https://github.com/OMNISAVALON/qholo-spec) — Open `.qholo` / `.avl` Format Constellation Specification
-- [`avalon-shifter`](https://github.com/OMNISAVALON/avalon-shifter) — Lightweight Offline RU ↔ EN Layout Aligner
-- [`prior-art-chronicle`](https://github.com/OMNISAVALON/prior-art-chronicle) — Prior-Art Chronicle & Pure WASM32 Kernel
+---
+
+## Author & Constellation
+
+- **Author:** Ihor Dietochevskyi (`OMNISAVALON`)
+- **Plugin:** [`antigravity-plugin/`](antigravity-plugin) (interactive Kintsugi side-pane board)
+- **Sister Organ:** [`kpf432-pqc-shield` / `QGate PQ v2.0.0`](https://github.com/OMNISAVALON/kpf432-pqc-shield) — Chrome Mar 15, 2027 PQC & TLS 1.3 Gate
